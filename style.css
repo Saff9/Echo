@@ -96,3 +96,61 @@ h1 {
   background-color: #555;
   cursor: not-allowed;
 }
+
+/* Markdown Styling inside AI Messages */
+.ai-message p {
+  margin: 0 0 12px 0;
+  line-height: 1.6;
+}
+
+.ai-message p:last-child {
+  margin-bottom: 0;
+}
+
+.ai-message ul, .ai-message ol {
+  margin: 10px 0;
+  padding-left: 24px;
+  line-height: 1.6;
+}
+
+.ai-message li {
+  margin-bottom: 6px;
+}
+
+/* Code Blocks (The big boxes) */
+.ai-message pre {
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid #333;
+}
+
+.ai-message pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9em;
+}
+
+.ai-message :not(pre) > code {
+  background-color: #3a3a3a;
+  color: #ff7b72;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  font-size: 0.9em;
+}
+
+.dots::after {
+  content: '';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}

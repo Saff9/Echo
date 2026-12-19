@@ -1,3 +1,15 @@
+import { marked } from 'marked';
+import hljs from 'highlight.js';
+import 'highlight.js/styles/atom-one-dark.css';
+
+marked.setOptions({
+  highlight: function(code, lang) {
+    const language = hljs.getLanguage(lang) ? lang : 'plaintext';
+    return hljs.highlight(code, { language }).value;
+  },
+  langPrefix: 'hljs language-'
+});
+
 const chatBox = document.getElementById('messages');
 const chatInput = document.getElementById('chat-input');
 const sendBtn = document.getElementById('send-btn');
@@ -24,9 +36,10 @@ sendBtn.addEventListener("click", async () => {
   if (conversationHistory.length > 10) {
     conversationHistory.shift();
   }
+
   const aiMsgDiv = document.createElement('div');
   aiMsgDiv.className = 'ai-message';
-  aiMsgDiv.textContent = 'Echo is Thinking...';
+  aiMsgDiv.innerHTML = 'Echo is typing<span class="dots">...</span>';
   chatBox.appendChild(aiMsgDiv);
   chatBox.scrollTop = chatBox.scrollHeight;
 
@@ -44,7 +57,6 @@ chatInput.addEventListener("keypress", (event) => {
 });
 
 async function getAIResponse(history, aiMessageElement) {
-
   const url = '/api/chat';
 
   try {
@@ -79,10 +91,11 @@ async function getAIResponse(history, aiMessageElement) {
             const newContent = data.choices[0]?.delta?.content || '';
             fullReply += newContent;
 
-            aiMessageElement.textContent = fullReply;
+            aiMessageElement.innerHTML = marked.parse(fullReply);
+
             chatBox.scrollTop = chatBox.scrollHeight;
           } catch (e) {
-
+            
           }
         }
       }
